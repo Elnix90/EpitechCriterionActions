@@ -22,13 +22,13 @@ def create(fname, iname):
     Image.new
     d = ImageDraw.Draw(out)
     tested = 0
-    for line in open(fname):
-        match = re.search('Tested: (\d+)', line)
+    for line in open(fname, encoding="utf-8", errors="replace"):
+        match = re.search(r'Tested: (\d+)', line)
         if match:
             tested = int(match.group(1))
     passing = 0
-    for line in open(fname):
-        match = re.search('Passing: (\d+)', line)
+    for line in open(fname, encoding="utf-8", errors="replace"):
+        match = re.search(r'Passing: (\d+)', line)
         if match:
             passing = int(match.group(1))
     percent = 0
@@ -42,8 +42,8 @@ def create_gcovr(fname, iname):
     Image.new
     d = ImageDraw.Draw(out)
     value = 0
-    for line in open(fname):
-        match = re.search('(\d+)%', line)
+    for line in open(fname, encoding="utf-8", errors="replace"):
+        match = re.search(r'(\d+)%', line)
         stot = re.search('TOTAL', line)
         if match and stot:
             value = int(match.group(1))
